@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS users (
+  id TEXT PRIMARY KEY NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  salt TEXT NOT NULL,
+  secret TEXT NOT NULL,
+  state TEXT NOT NULL DEFAULT '{}',
+  version INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  token TEXT PRIMARY KEY NOT NULL,
+  user TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires);
+CREATE TABLE IF NOT EXISTS auth_limits (
+  key TEXT PRIMARY KEY NOT NULL,
+  bucket INTEGER NOT NULL,
+  attempts INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS auth_limits_bucket ON auth_limits(bucket);

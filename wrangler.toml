@@ -1,8 +1,9 @@
-name = "atomic-habits"
-main = "worker.js"
-compatibility_date = "2024-11-01"
+name = "billowing-rain-cd89"
+main = "plan-for-me-worker.mjs"
+compatibility_date = "2026-04-15"
 
-routes = [
-  { pattern = "timasla.com/atomichabits", zone_name = "timasla.com" },
-  { pattern = "timasla.com/atomic-page", zone_name = "timasla.com" }
-]
+[[d1_databases]]
+binding = "DB"
+database_name = "plan-for-me-db"
+database_id = "8316e575-54f9-447e-883c-4faa33ed1447"
+
