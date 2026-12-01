@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan For Me</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+#pfm{--ink:#151922;--muted:#505c6e;--line:#dce3ec;--blue:#284ca5;--soft:#f2f5fa;min-height:100vh;color:var(--ink);background:#f8fafc;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}#pfm *{box-sizing:border-box}#pfm [hidden]{display:none!important}#pfm a{color:inherit}#pfm button,#pfm input,#pfm select,#pfm textarea{font:inherit}#pfm button{cursor:pointer}#pfm button,#pfm .pill{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;border-radius:12px;font-weight:650;transition:background .16s ease-out,border-color .16s ease-out}#pfm button:hover,#pfm button[aria-pressed=true]{background:#e8effe;border-color:#a6b8e2}#pfm .primary{background:var(--blue);color:#fff;border-color:transparent}#pfm .primary:hover{background:#203f8b}#pfm :focus-visible{outline:3px solid #637ce2;outline-offset:3px}#pfm .bar{position:sticky;top:0;z-index:3;background:#f8fafce8;backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}#pfm .wrap{width:min(1120px,calc(100% - 36px));margin:auto}#pfm .bar .wrap,#pfm .spread,#pfm .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#pfm .bar .wrap,#pfm .spread{justify-content:space-between}#pfm .bar .wrap{min-height:63px}#pfm .brand{font-size:19px;font-weight:800;letter-spacing:-.04em}#pfm .mark{color:var(--blue)}#pfm a{text-decoration:underline;text-underline-offset:4px}#pfm .bar a{text-decoration:none}#pfm h1,#pfm h2,#pfm h3,#pfm p{margin:0}#pfm h1,#pfm h2,#pfm h3{line-height:1.03;letter-spacing:-.055em;font-weight:750}#pfm h1{font-size:clamp(47px,8vw,100px)}#pfm h2{font-size:clamp(27px,5vw,52px)}#pfm h3{font-size:23px}#pfm .muted,#pfm small{color:var(--muted)}#pfm .hero{padding:clamp(53px,9vw,105px) 0;background:radial-gradient(at 92% 38%,#bfcfff,transparent 58%),radial-gradient(at 55% 100%,#f4d8dc,transparent 55%),#edf2fc}#pfm .hero-grid,#pfm .panel-grid{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:30px}#pfm .hero p,#pfm .section p{margin:13px 0}#pfm .hero p{font-size:clamp(17px,2.6vw,23px);max-width:490px;color:var(--muted)}#pfm .section{padding:clamp(32px,6vw,74px) 0;scroll-margin-top:70px}#pfm .bento,#pfm .plans{display:grid;gap:12px;margin-top:20px}#pfm .bento{grid-template-columns:repeat(4,1fr)}#pfm .plans{grid-template-columns:repeat(3,1fr)}#pfm .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(12px,2vw,22px);box-shadow:0 10px 28px #2634520a}#pfm .bento svg{width:43px;height:43px;color:var(--blue);margin-bottom:14px}#pfm .vector{width:100%;height:auto;display:block}#pfm #workflow{background:#eaf0fd}#pfm .price{font-size:30px;font-weight:750}#pfm details{border-top:1px solid var(--line);padding:10px 0}#pfm summary{cursor:pointer;font-weight:650}#pfm footer{padding:18px 0;border-top:1px solid var(--line)}#pfm .dashboard{padding:25px 0}#pfm .dashboard h1{font-size:clamp(31px,5vw,58px)}#pfm .dashboard h2{font-size:23px}#pfm .toolbar,#pfm .capacity,#pfm .notice{margin:12px 0}#pfm .capacity{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px}#pfm .capacity svg{width:60px;transform:rotate(-90deg);fill:none;stroke-width:6}#pfm .capacity circle:first-child{stroke:#e8ecf3}#pfm #ring{stroke:#3859b1;stroke-linecap:round}#pfm .work{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,1fr);align-items:start;gap:12px}#pfm .side{display:grid;gap:12px}#pfm .scroller{max-height:520px;overflow:auto;margin-top:12px;overscroll-behavior:contain}#pfm .timeline{position:relative;height:900px;margin-right:3px}#pfm .hours{position:absolute;inset:0}#pfm .hour{height:60px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;pointer-events:none}#pfm .lane{position:absolute;inset:0 0 0 51px;background:repeating-linear-gradient(#f4f6fa 0 1px,transparent 1px 15px)}#pfm .block{position:absolute;left:3px;right:3px;top:calc(var(--start)*1px);height:calc(var(--length)*1px);min-height:15px;padding:0 7px;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#e3ecff;border-color:#b5c7f1;border-radius:6px;font-size:12px;touch-action:pan-y}#pfm .block[data-energy=light]{background:#e2f2e9;border-color:#b8ddc8}#pfm .block[data-done=true]{text-decoration:line-through;opacity:.7}#pfm .row{padding:10px 0;border-top:1px solid var(--line)}#pfm .row span,#pfm .block{overflow-wrap:anywhere}#pfm .clock{font-size:clamp(38px,7vw,70px);line-height:1.1;letter-spacing:-.07em;font-weight:780}#pfm label{display:grid;gap:4px;font-weight:650}#pfm input:not([type=checkbox]),#pfm textarea,#pfm select{width:100%;background:#fff;border:1px solid #bac5d6;border-radius:9px;padding:8px;color:var(--ink)}#pfm input[type=date]{width:auto}#pfm dialog{width:min(94vw,510px);max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:19px;background:#fff;padding:20px;color:var(--ink)}#pfm dialog::backdrop{background:#15223e80;backdrop-filter:blur(5px)}#pfm form,#pfm .stack{display:grid;gap:10px}#pfm .form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#pfm #status{position:fixed;z-index:5;right:14px;bottom:14px;max-width:min(92vw,410px);background:#182640;color:white;padding:9px 13px;border-radius:9px}#pfm #error,#pfm #phrase-error{color:#9d293f}#pfm.zen .zone,#pfm.zen .timeline-card,#pfm.zen .inbox-card,#pfm.zen .shutdown-card,#pfm.zen .capacity,#pfm.zen #resume-banner{display:none!important}#pfm.zen .work{display:block;max-width:520px;margin:44px auto}#pfm.zen .focus-card{text-align:center}#pfm.zen .focus-card .actions{justify-content:center}
+@media(max-width:810px){#pfm .bento{grid-template-columns:repeat(2,1fr)}#pfm .work,#pfm .hero-grid,#pfm .panel-grid{grid-template-columns:1fr}#pfm .scroller{max-height:410px}}@media(max-width:470px){#pfm .plans{grid-template-columns:1fr}#pfm .capacity{grid-template-columns:55px 1fr}#pfm .capacity button{grid-column:1/-1}#pfm .links{display:none!important}#pfm .form-grid{grid-template-columns:1fr 1fr}}@media(prefers-reduced-motion:reduce){#pfm *,#pfm *::before{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><div id="pfm">
+<header class="bar"><div class="wrap"><button id="home" class="brand"><span class="mark" aria-hidden="true">✳</span> Plan For Me</button><nav class="actions links" id="links" aria-label="Sections"><a href="#mechanics">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav><div class="actions"><button id="open" class="primary">Open Dashboard</button><button id="zen" hidden aria-pressed="false">Zen</button></div></div></header>
+<main id="landing">
+<section class="hero"><div class="wrap hero-grid"><div><h1>Your tasks.<br>A realistic day.</h1><p>Turn a loose list into time blocks that respect your focus, your breaks, and the hours you have.</p><div class="actions"><button class="primary" data-open>Open Dashboard</button><a href="#workflow">Try the workflow</a></div></div>
+<svg class="vector" role="img" aria-label="Three tasks turned into a daily schedule" viewBox="0 0 480 326"><rect x="8" y="8" width="464" height="310" rx="25" fill="#fff" stroke="#a7b9e2"/><path d="M9 58h462" stroke="#d4deef"/><circle cx="38" cy="34" r="5" fill="#647bce"/><text x="54" y="40" fill="#18253f" font-size="18" font-weight="700">Today’s plan</text><g font-size="16" font-family="system-ui" fill="#273958"><text x="39" y="107">09:00</text><text x="39" y="175">11:00</text><text x="39" y="243">14:00</text><rect x="96" y="78" width="341" height="46" rx="11" fill="#e2eaff"/><rect x="96" y="146" width="279" height="46" rx="11" fill="#e2f2e9"/><rect x="96" y="214" width="311" height="46" rx="11" fill="#ece6fa"/><text x="113" y="106">Draft the proposal</text><text x="113" y="174">Reply to email</text><text x="113" y="242">Review notes</text><text x="98" y="291" font-size="14">Breaks between blocks</text></g></svg></div></section>
+<section id="mechanics" class="section wrap"><h2>Plan around the day you have.</h2><div class="bento">
+<article class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 37h40M5 28c10 0 9-16 18-16s8 16 20 16"/></svg><h3>Energy-aware</h3><p>Schedule deep work first, then fit lighter tasks around it.</p></article>
+<article class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="14" width="16" height="20" rx="4"/><rect x="29" y="14" width="16" height="20" rx="4"/><path d="M22 24h4"/></svg><h3>Protected breaks</h3><p>Auto-schedule leaves 15 minutes between blocks.</p></article>
+<article class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 12h19a10 10 0 0 1 0 20H13m7-7-7 7 7 7"/></svg><h3>Smart rollover</h3><p>Move unfinished work to tomorrow’s inbox in one click.</p></article>
+<article class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="9" y="8" width="30" height="32" rx="5"/><path d="M16 25l5 5 11-12"/></svg><h3>Local-first</h3><p>Changes save in this browser. Export a backup anytime.</p></article></div></section>
+<section id="workflow" class="section"><div class="wrap panel-grid"><div><h2>From capture to focus.</h2><p>See how a task becomes a protected block of time.</p><div class="actions" id="steps"><button data-step="0" aria-pressed="true">Capture</button><button data-step="1" aria-pressed="false">Auto-schedule</button><button data-step="2" aria-pressed="false">Focus &amp; rollover</button></div></div><div class="card" aria-live="polite"><h3 id="demo-title">Capture a task</h3><p id="demo-text">Draft the proposal · 45 min · Deep work</p></div></div></section>
+<section id="pricing" class="section wrap"><h2>Plans and availability</h2><div class="plans"><article class="card"><h3>Starter</h3><p class="price">Free</p><p>Use the complete local planner.</p><button class="primary" data-open>Open Dashboard</button></article><article class="card"><h3>Pro</h3><p class="price">$9 <small>USD / month</small></p><p>Checkout pending.</p></article><article class="card"><h3>Lifetime</h3><p class="price">$79 <small>USD one-time</small></p><p>Proposed plan. Sales are closed.</p></article></div></section>
+<section id="faq" class="section wrap"><h2>Frequently asked questions</h2><details><summary>Where is my data saved?</summary><p>In local storage in this browser. Use JSON export to back up the plan or transfer it to another browser.</p></details><details><summary>Is scheduling powered by AI?</summary><p>The planner uses your duration, energy preference, workload target, and available gaps on this device.</p></details><details><summary>Can I work offline?</summary><p>Yes. Save this HTML file to open the core planner without an internet connection.</p></details></section>
+<footer><div class="wrap spread"><b>Plan For Me</b><a href="mailto:billing@timasla.com">Contact</a></div></footer>
+</main>
+<main id="dashboard" class="wrap dashboard" hidden>
+<div class="spread"><div class="zone"><h1>Daily plan</h1><p class="muted">07:00–22:00 · 15-minute grid</p></div><button id="new" class="primary zone">New task</button></div>
+<div class="toolbar actions zone"><input type="date" id="day" aria-label="Plan date"><button id="today">Today</button><button id="schedule">Auto-schedule</button><button id="search-open">Search</button><button id="undo" aria-label="Undo last change">Undo</button><button id="redo" aria-label="Redo last change">Redo</button><button id="data-open">Data</button></div>
+<section class="card capacity" aria-label="Capacity"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle id="ring" cx="24" cy="24" r="18" pathLength="100" stroke-dasharray="0 100"/></svg><div><h2>Workload</h2><p id="capacity-value"></p><small>6-hour planning target, including 15-minute breaks between blocks.</small></div><button id="trim">Trim to capacity</button></section>
+<div class="card notice" id="resume-banner" hidden><div class="spread"><p id="resume-label"></p><button id="resume">Resume</button></div></div>
+<div class="work"><section class="card timeline-card"><h2>Timeline</h2><div class="scroller"><div class="timeline"><div id="hours" class="hours" aria-hidden="true"></div><div id="lane" class="lane" aria-label="Scheduled tasks"></div></div></div><p class="muted">Double-click an empty slot to place a task. Drag a block with a mouse to move it.</p></section>
+<div class="side">
+<section class="card inbox-card"><h2>Inbox</h2><div id="inbox"></div></section>
+<section class="card focus-card"><h2>Focus</h2><p id="focus-title" class="muted">25-minute session</p><div id="clock" class="clock">25:00</div><div class="actions"><button id="focus-toggle" class="primary">Start</button><button id="focus-reset">Reset</button></div></section>
+<section class="card shutdown-card"><h2>Evening shutdown</h2><form id="reflection-form"><label>What went well?<textarea id="reflection" rows="2" maxlength="2000"></textarea></label><div class="actions"><button>Save reflection</button><button id="roll" type="button">Move unfinished to tomorrow</button></div></form></section>
+</div></div></main>
+<dialog id="task-dialog"><form id="task-form"><div class="spread"><h2 id="task-title">New task</h2><button type="button" data-close>Close</button></div><label>Name<input name="title" maxlength="120" required></label><div class="form-grid"><label>Duration (min)<input name="minutes" type="number" min="15" max="480" step="15" value="30" required></label><label>Energy<select name="energy"><option value="deep">Deep</option><option value="light">Light</option></select></label><label>Start time<input name="start" type="time"></label></div><small>Leave start time empty for the inbox. If a time overlaps, we look for the nearest 15-minute slot.</small><label>Quick note<textarea name="note" rows="2" maxlength="2000"></textarea></label><label>Sub-steps, one per line<textarea name="steps" rows="2" maxlength="1200"></textarea></label><div id="substeps" class="stack"></div><p id="error" role="alert"></p><div class="actions"><button class="primary">Save task</button><button type="button" id="task-focus">Focus</button><button type="button" id="task-done">Mark done</button><button type="button" id="task-remove">Delete</button></div></form></dialog>
+<dialog id="search-dialog"><div class="stack"><div class="spread"><h2>Find a task</h2><button data-close>Close</button></div><label>Search tasks<input id="query" type="search" autofocus></label><div id="results" class="stack"></div><small>N new task · Space focus · Z Zen · Ctrl/⌘ Z undo · Ctrl/⌘ Y redo</small></div></dialog>
+<dialog id="pause-dialog"><form id="pause-form"><div class="spread"><h2>Pause checkpoint</h2><button type="button" data-close>Close</button></div><label>Where should you pick up?<textarea id="checkpoint" rows="3" maxlength="1500"></textarea></label><button class="primary">Save checkpoint</button></form></dialog>
+<dialog id="data-dialog"><div class="stack"><div class="spread"><h2>Planner data</h2><button data-close>Close</button></div><button id="export">Export JSON</button><label>Import JSON backup<input id="import" type="file" accept=".json,application/json"></label><button id="reset">Reset planner</button></div></dialog>
+<p id="status" role="status" hidden></p>
+</div>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), root=$('pfm'), first=420,last=1320, gap=15,target=360,key='pfm-standalone-v1';
+const initial=()=>({tasks:[],notes:{},focus:{id:null,total:1500,left:1500,end:0,note:''}});
+const local=(d=new Date())=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+function tomorrow(day){const d=new Date(day+'T12:00');d.setDate(d.getDate()+1);return local(d);}
+const stamp=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const number=text=>text.split(':').map(Number).reduce((h,m)=>h*60+m);
+const clone=value=>JSON.parse(JSON.stringify(value));
+const isDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v));
+const bounded=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+const text=(v,n)=>typeof v==='string'&&v.length<=n;
+function valid(s){
+ if(!s||!Array.isArray(s.tasks)||s.tasks.length>2000||!s.notes||typeof s.notes!=='object'||Array.isArray(s.notes)||!s.focus)return false;
+ const ids=new Set();
+ const tasksOK=s.tasks.every(t=>{
+  if(!t||!text(t.id,100)||!t.id||ids.has(t.id)||!text(t.title,120)||!t.title.trim()||!isDate(t.day)||!bounded(t.minutes,15,480)||t.minutes%15||!['deep','light'].includes(t.energy)||typeof t.done!=='boolean'||!text(t.note,2000)||!Array.isArray(t.steps)||t.steps.length>100||!t.steps.every(step=>step&&text(step.title,1200)&&typeof step.done==='boolean'))return false;
+  ids.add(t.id);return t.start===null||(bounded(t.start,first,last-t.minutes)&&t.start%15===0);
+ });
+ const f=s.focus;
+ return tasksOK&&Object.entries(s.notes).every(([d,n])=>isDate(d)&&text(n,2000))&&(f.id===null||ids.has(f.id))&&bounded(f.total,1,28800)&&bounded(f.left,0,f.total)&&Number.isSafeInteger(f.end)&&f.end>=0&&text(f.note,1500);
+}
+let state=initial(),day=local(),editId=null,draftSteps=[],prior=[],future=[],toastTimer,dragId=null,moved=false;
+try{const saved=JSON.parse(localStorage.getItem(key));if(valid(saved))state=saved;}catch{}
+function say(message){$('status').textContent=message;$('status').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('status').hidden=true,4400);}
+function persist(){try{localStorage.setItem(key,JSON.stringify(state));}catch{say('Browser storage is unavailable. Export a backup before closing.');}}
+function change(fn,message){const next=clone(state);fn(next);if(JSON.stringify(next)===JSON.stringify(state)){if(message)say(message);return;}prior.push(state);if(prior.length>50)prior.shift();future=[];state=next;persist();render();if(message)say(message);}
+function history(back){const source=back?prior:future,destination=back?future:prior;if(!source.length)return say(back?'Nothing to undo.':'Nothing to redo.');destination.push(state);state=source.pop();persist();render();say(back?'Change undone.':'Change redone.');}
+const find=id=>state.tasks.find(task=>task.id===id);
+const inDay=(s,date=day)=>s.tasks.filter(t=>t.day===date);
+const blocks=(s,date=day)=>inDay(s,date).filter(t=>t.start!==null).sort((a,b)=>a.start-b.start);
+const used=(s,date=day)=>{const list=blocks(s,date);return list.reduce((sum,b)=>sum+b.minutes,0)+Math.max(0,list.length-1)*gap;};
+function place(s,t,requested,protect=0){
+ const list=blocks(s,t.day).filter(other=>other.id!==t.id), candidates=[];
+ for(let start=first;start+t.minutes<=last;start+=gap){
+  if(list.every(other=>start>=other.start+other.minutes+protect||start+t.minutes+protect<=other.start))candidates.push(start);
+ }
+ candidates.sort((a,b)=>Math.abs(a-requested)-Math.abs(b-requested)||a-b);
+ return candidates[0]??null;
+}
+function node(tag,content,cls){const el=document.createElement(tag);el.textContent=content??'';if(cls)el.className=cls;return el;}
+function button(label,handler){const b=node('button',label);b.type='button';b.onclick=handler;return b;}
+function setView(open){$('landing').hidden=open;$('dashboard').hidden=!open;$('links').hidden=open;$('open').hidden=open;$('zen').hidden=!open;if(!open)root.classList.remove('zen');else render();$('zen').setAttribute('aria-pressed',root.classList.contains('zen'));window.scrollTo(0,0);}
+function render(){
+ $('day').value=day;
+ const plan=blocks(state),minutes=used(state),pct=Math.round(minutes/target*100);
+ $('capacity-value').textContent=minutes+' min planned · '+pct+'% of target'+(minutes>target?' · '+(minutes-target)+' min over':'');
+ $('ring').setAttribute('stroke-dasharray',Math.min(100,pct)+' 100');
+ $('trim').disabled=minutes<=target;
+ $('undo').disabled=!prior.length;$('redo').disabled=!future.length;
+ $('lane').replaceChildren(...plan.map(task=>{
+  const b=button(stamp(task.start)+' · '+task.title,()=>{if(!moved)editor(task);});
+  b.className='block';b.dataset.id=task.id;b.dataset.energy=task.energy;b.dataset.done=task.done;
+  b.setAttribute('aria-label',stamp(task.start)+' '+task.title+', '+task.minutes+' minutes');
+  b.style.setProperty('--start',task.start-first);b.style.setProperty('--length',task.minutes);
+  b.draggable=true;b.ondragstart=event=>{dragId=task.id;moved=false;event.dataTransfer.setData('text/plain',task.id);};
+  b.ondragend=()=>{dragId=null;setTimeout(()=>{moved=false;},0);};
+  return b;
+ }));
+ const inbox=inDay(state).filter(t=>t.start===null);
+ $('inbox').replaceChildren(...(inbox.length?inbox.map(task=>{
+  const row=node('div',null,'spread row');row.append(node('span',task.title+' · '+task.minutes+' min'),button('Edit',()=>editor(task)));return row;
+ }):[node('p','No unscheduled tasks.','muted')]));
+ if($('reflection').dataset.day!==day||document.activeElement!==$('reflection')&&!$('reflection').dataset.dirty)$('reflection').value=state.notes[day]||'';
+ if($('reflection').dataset.day!==day)delete $('reflection').dataset.dirty;
+ $('reflection').dataset.day=day;
+ tick();
+}
+function editor(task,start=null){
+ editId=task?.id||null;
+ const f=$('task-form');f.reset();$('error').textContent='';$('task-title').textContent=task?'Edit task':'New task';
+ draftSteps=clone(task?.steps||[]);
+ f.elements.title.value=task?.title||'';f.elements.minutes.value=task?.minutes||30;f.elements.energy.value=task?.energy||'deep';
+ const scheduled=task?task.start:start;
+ f.elements.start.value=scheduled===null?'':stamp(scheduled);
+ f.elements.note.value=task?.note||'';f.elements.steps.value=draftSteps.map(step=>step.title).join('\n');
+ $('substeps').replaceChildren(...draftSteps.map(step=>{const label=node('label');const check=node('input');check.type='checkbox';check.checked=step.done;check.onchange=()=>{step.done=check.checked;};label.append(check,node('span',step.title));return label;}));
+ for(const id of ['task-focus','task-done','task-remove'])$(id).hidden=!task;
+ $('task-done').textContent=task?.done?'Reopen task':'Mark done';
+ $('task-dialog').showModal();f.elements.title.focus();
+}
+function readTask(){
+ const f=$('task-form').elements,title=f.title.value.trim();
+ const minutes=Number(f.minutes.value);
+ if(!title||!bounded(minutes,15,480)||minutes%15)throw Error('Enter a name and a duration in 15-minute increments.');
+ const old=find(editId),raw=f.start.value?number(f.start.value):null;
+ const task={id:editId||crypto.randomUUID(),title,day:old?.day||day,minutes,energy:f.energy.value,start:raw,done:old?.done||false,note:f.note.value,steps:f.steps.value.split('\n').map(line=>line.trim()).filter(Boolean).slice(0,100).map((title,i)=>({title,done:draftSteps[i]?.title===title&&draftSteps[i].done}))};
+ if(raw!==null){
+  if(raw<first||raw+minutes>last)throw Error('Choose a block that fits between 07:00 and 22:00.');
+  task.start=place(state,task,Math.round(raw/gap)*gap);
+  if(task.start===null)throw Error('No open slot fits this block.');
+ }
+ return {task,raw};
+}
+$('task-form').onsubmit=event=>{
+ event.preventDefault();
+ try{const {task,raw}=readTask();change(s=>{const index=s.tasks.findIndex(t=>t.id===task.id);if(index<0)s.tasks.push(task);else s.tasks[index]=task;},task.start!==raw?'Snapped to '+stamp(task.start)+'.':'Task saved.');$('task-dialog').close();}
+ catch(error){$('error').textContent=error.message;}
+};
+$('task-done').onclick=()=>{const id=editId;change(s=>{const task=s.tasks.find(t=>t.id===id);task.done=!task.done;},'Task updated.');$('task-dialog').close();};
+$('task-remove').onclick=()=>{const id=editId;if(!confirm('Delete this task?'))return;change(s=>{s.tasks=s.tasks.filter(t=>t.id!==id);if(s.focus.id===id)s.focus=initial().focus;},'Task deleted.');$('task-dialog').close();};
+$('task-focus').onclick=()=>{const t=find(editId);if(!t)return;change(s=>{const total=t.minutes*60;s.focus={id:t.id,total,left:total,end:Date.now()+total*1000,note:''};},'Focus started.');$('task-dialog').close();};
+function starts(event){const box=$('lane').getBoundingClientRect();return first+Math.max(0,Math.min(last-first-gap,Math.round((event.clientY-box.top)/gap)*gap));}
+$('lane').ondblclick=event=>{if(event.target===$('lane'))editor(null,starts(event));};
+$('lane').ondragover=event=>{if(dragId)event.preventDefault();};
+$('lane').ondrop=event=>{
+ if(!dragId)return;
+ event.preventDefault();moved=true;
+ const task=find(dragId),start=place(state,task,starts(event));if(start===null)return say('No open slot fits this block.');
+ change(s=>{s.tasks.find(t=>t.id===task.id).start=start;},'Block moved to '+stamp(start)+'.');
+};
+$('schedule').onclick=()=>{
+ let count=0;
+ const queue=inDay(state).filter(t=>t.start===null&&!t.done);
+ if(!queue.length)return say('Inbox is empty.');
+ change(s=>{
+  const sorted=inDay(s).filter(t=>t.start===null&&!t.done).sort((a,b)=>Number(b.energy==='deep')-Number(a.energy==='deep'));
+  for(const task of sorted){
+   if(used(s)+task.minutes+(blocks(s).length?gap:0)>target)continue;
+   const start=place(s,task,task.energy==='deep'?540:780,gap);
+   if(start!==null){task.start=start;count++;}
+  }
+ });
+ say(count?count+' scheduled. '+(queue.length-count)+' left in inbox.':'No task fits the remaining capacity.');
+};
+function rollover(trim){
+ const next=tomorrow(day);
+ let count=0;
+ const candidates=(trim?blocks(state).filter(t=>!t.done).reverse():inDay(state).filter(t=>!t.done)).map(t=>t.id);
+ change(s=>{for(const id of candidates){if(trim&&used(s)<=target)break;const t=s.tasks.find(task=>task.id===id);t.day=next;t.start=null;count++;}});
+ say(count?(count+' moved to tomorrow’s inbox.'+(trim&&used(state)>target?' Completed blocks still exceed the target.':'')):trim?'No unfinished scheduled blocks to trim.':'Nothing unfinished to move.');
+}
+$('trim').onclick=()=>rollover(true);$('roll').onclick=()=>rollover(false);
+$('reflection').oninput=()=>{$('reflection').dataset.dirty='1';};
+$('reflection-form').onsubmit=event=>{event.preventDefault();const value=$('reflection').value;delete $('reflection').dataset.dirty;change(s=>{s.notes[day]=value;},'Reflection saved.');};
+const remaining=f=>f.end?Math.max(0,Math.ceil((f.end-Date.now())/1000)):f.left;
+function tick(){
+ const f=state.focus,left=remaining(f);
+ if(f.end&&left===0){f.end=0;f.left=0;persist();say('Focus session complete.');}
+ $('clock').textContent=stamp(left);$('focus-title').textContent=find(f.id)?.title||'25-minute session';
+ $('focus-toggle').textContent=f.end?'Pause':left>0&&left<f.total?'Resume':'Start';
+ $('resume-banner').hidden=Boolean(f.end||left<=0||(!f.note&&left===f.total));
+ $('resume-label').textContent='Resume focus · '+stamp(left)+(f.note?' · '+f.note:'');
+}
+function toggleFocus(){
+ const f=state.focus;
+ if(f.end&&remaining(f)>0){
+  change(s=>{s.focus.left=remaining(s.focus);s.focus.end=0;});
+  $('checkpoint').value=state.focus.note;$('pause-dialog').showModal();$('checkpoint').focus();return;
+ }
+ change(s=>{s.focus.left=remaining(s.focus)||s.focus.total;s.focus.end=Date.now()+s.focus.left*1000;},'Focus running.');
+}
+$('focus-toggle').onclick=toggleFocus;$('resume').onclick=toggleFocus;
+$('focus-reset').onclick=()=>change(s=>{s.focus.end=0;s.focus.left=s.focus.total;s.focus.note='';},'Timer reset.');
+$('pause-form').onsubmit=event=>{event.preventDefault();const value=$('checkpoint').value;change(s=>{s.focus.note=value;},'Checkpoint saved.');$('pause-dialog').close();};
+function search(){
+ const term=$('query').value.trim().toLowerCase();
+ const results=state.tasks.filter(t=>[t.title,t.note,t.day].some(value=>value.toLowerCase().includes(term))).slice(0,20);
+ $('results').replaceChildren(...(results.length?results.map(t=>button(t.title+' · '+t.day,()=>{$('search-dialog').close();day=t.day;render();editor(t);} )):[node('p','No matching tasks.')]));
+}
+$('query').oninput=search;
+$('search-open').onclick=()=>{$('query').value='';search();$('search-dialog').showModal();$('query').focus();};
+$('data-open').onclick=()=>$('data-dialog').showModal();
+$('export').onclick=()=>{
+ const link=node('a');const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+ link.href=url;link.download='plan-for-me-backup.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);say('Backup exported.');
+};
+$('import').onchange=async event=>{
+ const input=event.currentTarget,file=input.files[0];input.value='';if(!file)return;
+ try{if(file.size>4_000_000)throw Error('Backup is too large.');const parsed=JSON.parse(await file.text());if(!valid(parsed))throw Error('Invalid planner backup.');if(!confirm('Replace this browser’s planner with the backup?'))return;change(s=>Object.assign(s,parsed),'Backup imported.');$('data-dialog').close();}
+ catch(error){say(error instanceof SyntaxError?'This file is not valid JSON.':error.message);}
+};
+$('reset').onclick=()=>{if(confirm('Reset the local planner?')){change(s=>Object.assign(s,initial()),'Planner reset.');$('data-dialog').close();}};
+function zen(){const enabled=root.classList.toggle('zen');$('zen').setAttribute('aria-pressed',String(enabled));say(enabled?'Zen mode on.':'Zen mode off.');if(enabled)$('focus-toggle').focus();}
+$('zen').onclick=zen;$('open').onclick=()=>setView(true);$('home').onclick=()=>setView(false);
+$('new').onclick=()=>editor(null);$('day').onchange=event=>{if(isDate(event.target.value)){day=event.target.value;render();}};$('today').onclick=()=>{day=local();render();};
+$('undo').onclick=()=>history(true);$('redo').onclick=()=>history(false);
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>setView(true));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+const demonstrations=[['Capture a task','Draft the proposal · 45 min · Deep work'],['Place it in an open slot','09:00–09:45 · Draft the proposal · 15 min buffer'],['Focus and wrap up','Start the timer. Pause to write a checkpoint, or move the block to tomorrow.']];
+$('steps').onclick=event=>{const b=event.target.closest('[data-step]');if(!b)return;for(const item of $('steps').children)item.setAttribute('aria-pressed',String(item===b));const [title,text]=demonstrations[b.dataset.step];$('demo-title').textContent=title;$('demo-text').textContent=text;};
+document.addEventListener('keydown',event=>{
+ if($('dashboard').hidden||document.querySelector('dialog[open]')||event.defaultPrevented||event.repeat)return;
+ const typing=event.target.closest('input,textarea,select,[contenteditable=true]');
+ const key=event.key.toLowerCase(),mod=event.ctrlKey||event.metaKey;
+ if(mod&&key==='k'){event.preventDefault();$('search-open').click();return;}
+ if(typing||event.altKey)return;
+ if(mod&&(key==='z'||key==='y')){event.preventDefault();history(key==='z'&&!event.shiftKey);}
+ if(mod||event.shiftKey)return;
+ if(key==='n'){event.preventDefault();editor(null);}
+ if(key==='z'){event.preventDefault();zen();}
+ if(key===' '&&!event.target.closest('button,a,summary')){event.preventDefault();toggleFocus();}
+});
+for(let hour=7;hour<22;hour++)$('hours').append(node('div',stamp(hour*60),'hour'));
+setInterval(tick,500);
+render();
+})();
+</script>
+</body>
+</html>
